@@ -1,0 +1,385 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Huỳnh Như | 12A1 Tây Sơn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f1f4e8; 
+            --primary-green: #7d8c47; 
+            --dark-green: #4a5428;
+            --text-brown: #3e2723;
+            --accent-box: #e8ecd7;
+            --white: #ffffff;
+            --soft-shadow: 0 10px 30px rgba(74, 84, 40, 0.1);
+        }
+
+        /* Hỗ trợ cuộn mượt mà */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-brown);
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+        }
+
+        /* Hiệu ứng lá bay */
+        .leaf-decoration {
+            position: fixed;
+            top: -50px;
+            z-index: 999;
+            pointer-events: none;
+            animation: fall 12s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1920') center/cover;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom-left-radius: 50% 10%;
+            border-bottom-right-radius: 50% 10%;
+        }
+
+        .profile-container {
+            position: absolute;
+            bottom: -180px; /* Tăng khoảng cách để chứa menu */
+            text-align: center;
+            width: 100%;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-pic-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-pic {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            border: 8px solid var(--white);
+            object-fit: cover;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-name {
+            margin: 25px 0 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--dark-green);
+            letter-spacing: -1px;
+        }
+
+        .profile-tag {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* PHẦN MENU ĐIỀU HƯỚNG MỚI */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+        }
+
+        .nav-item {
+            background: var(--white);
+            color: var(--dark-green);
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s all ease;
+            border: 1px solid rgba(125, 140, 71, 0.2);
+        }
+
+        .nav-item:hover {
+            background: var(--dark-green);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(74, 84, 40, 0.2);
+        }
+
+        .nav-item.active {
+            background: var(--dark-green);
+            color: var(--white);
+        }
+
+        .container { max-width: 1100px; margin: 230px auto 50px; padding: 0 20px; }
+        
+        .content-card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 50px rgba(74, 84, 40, 0.04);
+            border: 1px solid rgba(255,255,255,0.8);
+            scroll-margin-top: 50px; /* Giúp khi nhảy đến mục không bị sát mép trên */
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.8rem;
+            margin-bottom: 40px;
+            color: var(--dark-green);
+        }
+
+        .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .about-item { text-align: center; transition: 0.4s; }
+        .about-item:hover { transform: translateY(-10px); }
+        .about-item img {
+            width: 100%; height: 380px; object-fit: cover;
+            border-radius: 25px; margin-bottom: 20px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        .about-item p { font-size: 1rem; line-height: 1.8; color: #5d4037; text-align: justify; }
+
+        .skill-flex { display: flex; gap: 40px; margin-top: 20px; }
+        .skill-card { 
+            flex: 1; background: #fff; border-radius: 25px; overflow: hidden; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.03); transition: 0.3s;
+        }
+        .skill-card img { width: 100%; height: 320px; object-fit: cover; }
+        .skill-info { padding: 30px; text-align: center; }
+
+        .travel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+        .travel-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 20px; transition: 0.3s; }
+        .travel-grid img:hover { transform: scale(1.03); }
+
+        .interest-box { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; margin-top: 40px; }
+        .music-zone { background: var(--dark-green); color: white; padding: 40px; border-radius: 30px; position: relative; overflow: hidden; }
+        .music-zone::after { content: '♫'; position: absolute; bottom: -20px; right: 10px; font-size: 100px; opacity: 0.1; }
+        
+        .song-link { 
+            display: flex; justify-content: space-between; color: white; 
+            text-decoration: none; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative; z-index: 2;
+        }
+        .song-link:hover { transform: translateX(10px); color: var(--accent-box); transition: 0.3s; }
+
+        .video-wrapper {
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            position: relative;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+
+        .quote-block {
+            border-left: 5px solid var(--primary-green);
+            padding: 30px; margin: 30px 0;
+            background: #fcfcfc; border-radius: 0 30px 30px 0;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.01);
+        }
+        .quote-content { font-size: 1.2rem; line-height: 1.9; font-style: italic; color: #4e342e; }
+        .quote-author { display: block; margin-top: 10px; font-weight: 700; color: var(--primary-green); }
+
+        .btn-fb {
+            display: inline-block; padding: 18px 50px; background: #1877f2;
+            color: white; text-decoration: none; border-radius: 60px;
+            font-weight: 700; transition: 0.3s; box-shadow: 0 10px 20px rgba(24,119,242,0.2);
+        }
+        .btn-fb:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(24,119,242,0.3); }
+
+        @media (max-width: 768px) {
+            .about-grid, .skill-flex, .interest-box, .travel-grid { grid-template-columns: 1fr; }
+            .hero { height: 45vh; }
+            .container { margin-top: 250px; }
+            .profile-pic { width: 170px; height: 170px; }
+            .profile-name { font-size: 2.5rem; }
+            .nav-menu { gap: 5px; }
+            .nav-item { padding: 6px 15px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="leaf-decoration" style="left: 10%;">🍃</div>
+    <div class="leaf-decoration" style="left: 35%; animation-delay: 4s;">🌿</div>
+    <div class="leaf-decoration" style="left: 65%; animation-delay: 2s;">🍂</div>
+    <div class="leaf-decoration" style="left: 85%; animation-delay: 6s;">🍃</div>
+
+    <section class="hero">
+        <div class="profile-container">
+            <div class="profile-pic-wrapper">
+                <img src="https://i.postimg.cc/8CmKwhCw/IMG_1737.jpg" alt="Nguyễn Huỳnh Như" class="profile-pic">
+            </div>
+            <h1 class="profile-name">Nguyễn Huỳnh Như</h1>
+            <div class="profile-tag">Niên khóa 2023-- 2026 • 12A1 Tây Sơn</div>
+            
+            <nav class="nav-menu">
+                <a href="#ve-nhu" class="nav-item">Về Như</a>
+                <a href="#dam-me" class="nav-item">Sở trường</a>
+                <a href="#trai-nghiem" class="nav-item">Sở thích</a>
+                <a href="#ky-niem" class="nav-item">Lời nhắn</a>
+                <a href="#ket-noi" class="nav-item">Kết Nối</a>
+            </nav>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <div class="content-card" id="ve-nhu">
+            <h2 class="section-title">Một chút về Như</h2>
+            <div class="about-grid">
+                <div class="about-item">
+                    <img src="https://i.postimg.cc/QMJ4SpMv/IMG_1491.jpg" alt="12A1">
+                    <p>Mình tên Nguyễn Huỳnh Như. Dưới mái trường Tây Sơn, mình đang sống những ngày tháng cuối cấp rực rỡ nhất cùng tập thể 12A1. Dù áp lực thi cử có đôi lúc khiến mình mệt mỏi, nhưng chính những kỷ niệm thực tế bên bạn bè là động lực để mình cố gắng mỗi ngày. Với mình, mỗi giờ lên lớp đều là một trải nghiệm không thể nào quên.</p>
+                </div>
+                <div class="about-item">
+                    <img src="https://i.postimg.cc/q7TD8mpD/IMG_8784.jpg" alt="Introvert">
+                    <p>Đúng là mình có chút ngại ngùng khi đối diện với những điều mới mẻ, nhưng bên trong mình luôn tràn đầy năng lượng tích cực. Mình không chọn cách thu mình lại, mà chọn cách quan sát và hòa nhập theo cách riêng. Mình yêu niềm vui, yêu sự sôi động và luôn khao khát được sẻ chia những khoảnh khắc hạnh phúc cùng mọi người.</p>
+                </div>
+                <div class="about-item">
+                    <img src="https://i.postimg.cc/zfFtpnf6/IMG_1475.jpg" alt="Smile">
+                    <p>Thay vì mơ mộng những điều xa xôi, mình chọn trân trọng những niềm vui thực tế diễn ra hàng ngày. Sự hòa đồng và chân thành chính là cầu nối giúp mình gắn kết với bạn bè. Dù có đôi chút nhút nhát ban đầu, nhưng khi đã thân thuộc, mình luôn sẵn sàng "bung xõa" hết mình để cùng tạo nên những tràng cười sảng khoái.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card" id="dam-me">
+            <h2 class="section-title">Sở trường </h2>
+            <div class="skill-flex">
+                <div class="skill-card">
+                    <img src="https://i.postimg.cc/N0cC1NQD/IMG_1865.jpg" alt="Volleyball">
+                    <div class="skill-info">
+                        <h3>Bóng chuyền – Một chút vận động</h3>
+                        <p>Đây là bộ môn giúp mình thoát khỏi vỏ bọc nhút nhát. Trên sân bóng, mình trở nên năng động và quyết liệt hơn bao giờ hết. Mỗi trận đấu không chỉ rèn luyện thể chất mà còn dạy mình về tinh thần đồng đội và sự kiên trì thực tế trước mọi thử thách.</p>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <img src="https://i.postimg.cc/8Px0Cp3K/IMG_1870.jpg" alt="Cooking">
+                    <div class="skill-info">
+                        <h3>Nghệ thuật nấu ăn</h3>
+                        <p>Còn đây là cách mình chăm sóc bản thân và những người yêu thương. Được tự tay chuẩn bị những bữa cơm ngon lành mang lại cảm giác bình yên và hài lòng. Đó là một kỹ năng thực tế mà mình luôn cố gắng hoàn thiện hơn mỗi ngày để lan tỏa sự ấm áp đến gia đình.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card" id="trai-nghiem">
+            <h2 class="section-title">Sở thích</h2>
+            <h3 style="font-family: 'Playfair Display'; border-bottom: 2px solid var(--accent-box); padding-bottom: 10px; color: var(--dark-green);">Hành trình khám phá 🌍</h3>
+            <p>Dù có thể còn chút ngại ngùng trước những vùng đất mới, nhưng khao khát được nhìn ngắm thế giới của mình chưa bao giờ dừng lại. Mỗi chuyến đi là một lần mình bước ra khỏi vùng an toàn để thấy cuộc sống này thực tế và đẹp đẽ biết bao.</p>
+            <div class="travel-grid">
+                <img src="https://i.postimg.cc/Jh56Kbhx/IMG_1379.jpg" alt="1">
+                <img src="https://i.postimg.cc/jjb3z8RQ/IMG_1866.jpg" alt="2">
+                <img src="https://i.postimg.cc/Xvb1w2nZ/IMG_1868.jpg" alt="3">
+            </div>
+
+            <div class="interest-box">
+                <div class="music-zone">
+                    <h3 style="margin-top:0;">Giai điệu của Như 🎵</h3>
+                    <p style="opacity: 0.8; font-size: 0.95rem;">"Âm nhạc là ngôn ngữ của trái tim. Cùng lắng nghe những bài hát mình yêu nhé!"</p>
+                    <a href="https://youtu.be/ZN2Yx7t-U6k?si=eVDlGs0qhcvUzPLX" class="song-link" target="_blank"><span>Còn Gì Đẹp Hơn</span> <span>▶</span></a>
+                    <a href="https://youtu.be/jhln5b4wOfI?si=y31lxcWz4vg1vswg" class="song-link" target="_blank"><span>Bóng Phù Hoa</span> <span>▶</span></a>
+                    <a href="https://youtu.be/sj_UDyfoo-A?si=MYcXLqejmh0Kqe6Z" class="song-link" target="_blank"><span>Người Gieo Mầm Xanh</span> <span>▶</span></a>
+                </div>
+                <div class="video-zone">
+                    <h3 style="margin-top:0; text-align: center; color: var(--dark-green); font-family: 'Playfair Display', serif;">Phim hoạt hình yêu thích🎬</h3>
+                    <div class="video-wrapper">
+                        <div class="video-container">
+                            <iframe 
+    src="https://drive.google.com/file/d/1Wfkn_a6suQpzmXN4ARcSnCC_zNRIYttW/preview" 
+    width="300" 
+    height="180" 
+    frameborder="0" 
+    allow="autoplay" 
+    style="border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);"
+    allowfullscreen>
+</iframe>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card" id="ky-niem">
+            <h2 class="section-title">Gửi tuổi trẻ </h2>
+            <div class="quote-block">
+                <span class="quote-content">"Đừng lo lắng nếu bạn cảm thấy mình bắt đầu chậm hơn người khác. Mỗi đóa hoa đều có thời điểm nở rộ của riêng mình, và bạn cũng vậy. Hãy cứ kiên trì và tích cực nhé!"</span>
+                <span class="quote-author">-- Khuyết danh</span>
+            </div>
+            <div class="quote-block">
+                <span class="quote-content">"Nhút nhát chỉ là một bước đệm, không phải rào cản. Hãy can đảm bước ra ngoài và tạo nên những niềm vui thực tế cho chính mình, vì thanh xuân không chờ đợi ai cả."</span>
+                <span class="quote-author">-- Châm ngôn sống</span>
+            </div>
+            <div class="quote-block">
+                <span class="quote-content">"Hãy tử tế với bản thân và hòa đồng với thế giới. Một nụ cười chân thành có thể mở ra những cánh cửa mà bạn từng nghĩ là sẽ mãi khép kín."</span>
+                <span class="quote-author">-- Morgan Harper Nichols</span>
+            </div>
+        </div>
+
+        <div class="content-card" id="ket-noi" style="text-align: center; background: linear-gradient(to bottom, #ffffff, #f9fbf2);">
+            <h2 class="section-title">Kết nối với Như </h2>
+            <p style="margin-bottom: 35px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.7;">"Dù ban đầu mình có chút nhút nhát, nhưng đừng ngại chào mình một câu. Mình luôn sẵn lòng đón nhận những người bạn mới và những niềm vui mới!"</p>
+            <a href="https://www.facebook.com/share/17nYksXY8n/?mibextid=wwXIfr" class="btn-fb" target="_blank">Facebook: Nguyễn Huỳnh Như</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="text-align: center; opacity: 0.6; padding: 50px; font-size: 0.9rem; letter-spacing: 1px;">
+            © 2024 NGUYỄN HUỲNH NHƯ | 12A1 THPT TÂY SƠN | STAY POSITIVE 🌿
+        </p>
+    </footer>
+
+</body>
+</html>
